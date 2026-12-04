@@ -1,0 +1,11 @@
+# README 演示截图目录
+#
+# 分中英两套，文件名对齐（README.md 引 en/，README.zh.md 引 zh/）：
+#   en/  zh/
+#     01-connect.png      连接表单（SSH 主机/端口/密钥）
+#     02-terminal.png     终端会话 + AI Agent 模式
+#     03-ai-chat.png      AI 对话面板回答
+#     04-ai-approval.png  写/高危命令的人工审批卡   （zh/ 暂缺，待补拍）
+#     05-files.png        双栏 SFTP/FTP 文件浏览器
+#
+# _misc/ 放未采用的备用图，已在 .gitignore 忽略、不入库。

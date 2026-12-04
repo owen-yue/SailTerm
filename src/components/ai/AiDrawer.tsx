@@ -377,8 +377,6 @@ export default function AiDrawer({ open, onClose, embedded = false, sessionId }:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [termReq?.seq, draftKey]);
 
-  if (!open) return null;
-
   // AI 可用与否查能力表：**有命令执行通道（exec）、远端文件后端（fs）或终端（pty）之一就值得开**。
   // 原先写死 `(ssh || local)`，FTP/FTPS 被整个挡在外面——可后端四个文件类工具（list_dir/
   // read_file/search_files/transfer_file）走的 `files::backend()` 对 FTP 完全可用，挡掉的是真能用
@@ -623,6 +621,12 @@ export default function AiDrawer({ open, onClose, embedded = false, sessionId }:
     }
     imgs.forEach((f) => void addImage(f));
   };
+
+  // 「不收着渲染」的判空必须放在**所有 Hook 之后**：以前它在 380 行，而下方 570 行还有一个
+  // useEffect，只要有人改成 `<AiDrawer open={flag} />` 的用法，收起时 Hook 数量就少一个，
+  // React 直接抛「hooks order changed」（与 FilePane 那次同一个坑）。现在两个调用点都是恒 open 挂载，
+  // 本行为等价；中间那段只是 const 与函数声明，open=false 时跑一遍也无副作用。
+  if (!open) return null;
 
   return (
     <>

@@ -34,3 +34,6 @@ scripts/.license-cache.json
 # Tauri 生成的移动端图标（本项目仅桌面，不入库）
 src-tauri/icons/ios/
 src-tauri/icons/android/
+
+# README 截图的暂存/未采用图（本地整理用，不入库）
+docs/img/_misc/

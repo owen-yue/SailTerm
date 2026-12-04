@@ -116,6 +116,10 @@ export default function FilePane({ lane, title, icon, ftp = false, connected = t
   const [editDiff, setEditDiff] = useState<{ path: string; local: string; lines: string[] } | null>(null);
   // 覆盖确认差分的 Esc：以前这个弹窗只能点 × 或点遮罩（Esc 接不到，与其他弹窗不一致）
   useEscClose(() => setEditDiff(null), editDiff !== null);
+  // 遮罩属性集必须在组件顶层取：useMaskDismiss 内部有 useRef，早先写在 `{editDiff && …}` 的
+  // JSX 里，弹窗一打开 Hook 数量就多一个，React 直接抛「hooks order changed」，整条文件栏
+  // 被全局错误边界接管成降级卡（外部编辑器保存后点「同步」即触发）。
+  const editDiffMask = useMaskDismiss(() => setEditDiff(null));
   const [over, setOver] = useState(false);
   const [flash, setFlash] = useState("");
   /** 上一条 flash 文案的消失计时器（复用一个，不叠开新 timer）。 */
@@ -999,7 +1003,7 @@ export default function FilePane({ lane, title, icon, ftp = false, connected = t
       )}
 
       {editDiff && (
-        <div className="modal-mask" {...useMaskDismiss(() => setEditDiff(null))}>
+        <div className="modal-mask" {...editDiffMask}>
           <div className="modal fe">
             <div className="modal-head">
               <h2>{t("fp.diffTitle").replace("{n}", editDiff.path)}</h2>

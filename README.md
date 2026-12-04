@@ -55,6 +55,24 @@ Two process layers, one narrow bridge: the renderer holds no credentials and mak
 - **Files**: dual-pane SFTP/FTP browser, remote editing with confirm-before-write, transfer queue with resume
 - **Productivity**: command snippets with variables, multi-host broadcast, SSH local port forwarding, session monitor, session recording & playback, sealed (encrypted) connection export/import, themes, i18n (zh/en), plugin system
 
+## Screenshots
+
+**Connection form** — SSH / SFTP / FTP profiles with host, port and key auth.
+
+![SSH connection form](docs/img/en/01-connect.png)
+
+**Terminal + AI agent** — commands run through the established session; agent mode on the right.
+
+![Terminal session with AI agent mode](docs/img/en/02-terminal.png)
+
+**AI chat** — ask about the current session and get runnable commands.
+
+![AI chat panel](docs/img/en/03-ai-chat.png)
+
+**Dual-pane file browser** — SFTP / FTP browsing with upload / download.
+
+![Dual-pane SFTP file browser](docs/img/en/04-files.png)
+
 ## Download
 
 Grab a build from **[Releases](https://github.com/owen-yue/SailTerm/releases)**:

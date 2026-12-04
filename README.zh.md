@@ -55,6 +55,24 @@
 - **文件**：双栏 SFTP/FTP 浏览器、远端编辑「写回前确认」、传输队列与断点续传
 - **效率**：命令片段（变量占位）、多机群发、SSH 本地端口转发、会话监控、会话录制回放、加密导入/导出连接、主题、中英双语、插件系统
 
+## 截图
+
+**连接表单** —— SSH / SFTP / FTP 连接档案，主机、端口与密钥认证。
+
+![SSH 连接表单](docs/img/zh/01-connect.png)
+
+**终端 + AI Agent** —— 命令经已建立的会话执行，右侧为 Agent 模式。
+
+![终端会话与 AI Agent 模式](docs/img/zh/02-terminal.png)
+
+**AI 对话** —— 就当前会话提问，拿到可直接执行的命令。
+
+![AI 对话面板](docs/img/zh/03-ai-chat.png)
+
+**双栏文件浏览器** —— SFTP / FTP 浏览与上传 / 下载。
+
+![双栏 SFTP 文件浏览器](docs/img/zh/04-files.png)
+
 ## 下载
 
 去 **[Releases](https://github.com/owen-yue/SailTerm/releases)** 下载：

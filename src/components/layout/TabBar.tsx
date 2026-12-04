@@ -104,6 +104,9 @@ export default function TabBar({ homeActive = false, onHome, onNavigate, focusMo
   // 「停靠面板」下拉不是右键菜单（它由按钮开合、带图标与分区标签），但它此前压根没有 Esc：
   // 打开后只能再点一次按钮或去点遮罩，键盘用户没有退路。
   useEscClose(() => setManage(null), manage !== null);
+  // 同 FilePane 的教训：useMaskDismiss 含 useRef，只能在顶层调用。写在下面 `{manage && …}` 的
+  // JSX 里会让「打开管理菜单」这个动作改变 Hook 顺序，React 抛错、整页签栏降级。
+  const manageMask = useMaskDismiss(() => setManage(null));
   // 首页签常驻：即使 0 会话也保留「首页」页签，全部关闭后不会连标签栏带首页一起消失
   const menuTab = menu ? tabs.find((t) => t.id === menu.id) : null;
   // 本会话有没有等你回执的卡（AI 澄清反问 / 命令审批）。口径统一走 aiStore.awaitingTracks，
@@ -238,7 +241,7 @@ export default function TabBar({ homeActive = false, onHome, onNavigate, focusMo
           </button>
           {manage && (
             <>
-              <div className="term-ctx-mask" {...useMaskDismiss(() => setManage(null))} />
+              <div className="term-ctx-mask" {...manageMask} />
               <div
                 className="term-ctx tab-ctx tab-manage-pop"
                 style={{ left: manage.x, top: manage.y }}
